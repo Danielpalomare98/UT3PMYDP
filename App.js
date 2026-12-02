@@ -1,0 +1,34 @@
+import { useState } from 'react';
+import { View, Text, Button } from 'react-native';
+// Nuestra pantalla de imágenes (F1)
+import PantallaImagenes from './src/pantallas/PantallaImagenes';
+
+export default function App() {
+  // que pantallita se está mostrando ahora mismo (empieza en 'imagenes')
+  const [pantalla, setPantalla] = useState('imagenes');
+
+  // La imagen seleccionada de la F1. Se guarda aquí
+  // la pantalla Procesar (F2) también la va a necesitar
+  const [imagen, setImagen] = useState(null);
+
+  return (
+    <View style={{ flex: 1, paddingTop: 50 }}>
+
+      {/* Menú de arriba: cada botón cambia la pantalla activa */}
+      <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+        <Button title="Imágenes" onPress={() => setPantalla('imagenes')} />
+        <Button title="Procesar" onPress={() => setPantalla('procesar')} />
+        <Button title="Audio" onPress={() => setPantalla('audio')} />
+        <Button title="Vídeo" onPress={() => setPantalla('video')} />
+        <Button title="Animar" onPress={() => setPantalla('animar')} />
+      </View>
+
+      {/* Si la pantalla es 'imagenes', mostramos PantallaImagenes
+          y le pasamos la imagen y la función para cambiarla (props) */}
+      {pantalla === 'imagenes' && <PantallaImagenes imagen={imagen} setImagen={setImagen} />}
+
+      {/* El resto de pantallas aún no existen: mostramos un texto provisional */}
+      {pantalla !== 'imagenes' && <Text style={{ margin: 20 }}>Pendiente</Text>}
+    </View>
+  );
+}
