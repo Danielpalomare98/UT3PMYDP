@@ -2,6 +2,12 @@ import { useState } from 'react';
 import { View, Text, Button } from 'react-native';
 // Nuestra pantalla de imágenes (F1)
 import PantallaImagenes from './src/pantallas/PantallaImagenes';
+// Muestra pantalla procesadora de imagenes y convertidoras (F2)
+import PantallaProcesar from './src/pantallas/PantallaProcesar';
+//
+import PantallaAudio from './src/pantallas/PantallaAudio';
+//Muestra la pantalla para reproducir videos
+import PantallaVideo from './src/pantallas/PantallaVideo';
 
 export default function App() {
   // que pantallita se está mostrando ahora mismo (empieza en 'imagenes')
@@ -26,7 +32,12 @@ export default function App() {
       {/* Si la pantalla es 'imagenes', mostramos PantallaImagenes
           y le pasamos la imagen y la función para cambiarla (props) */}
       {pantalla === 'imagenes' && <PantallaImagenes imagen={imagen} setImagen={setImagen} />}
-
+        {/* Procesar recibe la misma imagen que se eligió en F1 */}
+      {pantalla === 'procesar' && <PantallaProcesar imagen={imagen} />}
+      
+      {pantalla === 'audio' && <PantallaAudio />}
+      {/* Video recibe el video */}
+      {pantalla === 'video' && <PantallaVideo />}
       {/* El resto de pantallas aún no existen: mostramos un texto provisional */}
       {pantalla !== 'imagenes' && <Text style={{ margin: 20 }}>Pendiente</Text>}
     </View>
