@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react';
+import { tema, borde, sombra } from '../tema';
 import { View, Text, Button, Animated } from 'react-native';
 
 export default function PantallaAnimaciones() {
@@ -34,7 +35,7 @@ export default function PantallaAnimaciones() {
 
   return (
     <View style={{ padding: 20, alignItems: 'center', gap: 20 }}>
-      <Animated.View style={{ width: 80, height: 80, backgroundColor: '#4f46e5', borderRadius: 12,
+      <Animated.View style={{ width: 80, height: 80, backgroundColor: tema.acento, borderRadius: 12,
         opacity: aparecer, transform: [{ translateY: mover }] }} />
       <Button title="Animar entrada" onPress={animarEntrada} />
 

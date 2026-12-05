@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { View, Text, Button } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
+import { tema } from './src/tema';
+import Boton from './src/Boton';
 // Nuestra pantalla de imágenes (F1)
 import PantallaImagenes from './src/pantallas/PantallaImagenes';
 // Muestra pantalla procesadora de imagenes y convertidoras (F2)
@@ -20,19 +22,22 @@ export default function App() {
   const [imagen, setImagen] = useState(null);
 
   return (
-    <View style={{ flex: 1, paddingTop: 50 }}>
+    <View style={{ flex: 1, paddingTop: 60, backgroundColor: tema.fondo }}>
+      {/* Título tipo cartel, con el punto en naranja */}
+      <Text style={{ fontSize: 36, fontWeight: '900', color: tema.tinta, paddingHorizontal: 16, letterSpacing: -1, lineHeight: 36 }}>
+        ESTUDIO{'\n'}MULTIMEDIA<Text style={{ color: tema.acento }}>.</Text>
+      </Text>
 
-      {/* Menú de arriba: cada botón cambia la pantalla activa */}
-      <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-        <Button title="Imágenes" onPress={() => setPantalla('imagenes')} />
-        <Button title="Procesar" onPress={() => setPantalla('procesar')} />
-        <Button title="Audio" onPress={() => setPantalla('audio')} />
-        <Button title="Vídeo" onPress={() => setPantalla('video')} />
-        <Button title="Animar" onPress={() => setPantalla('animar')} />
-      </View>
+      {/* Pestañas en horizontal: si no caben, se deslizan */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}
+        contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingVertical: 14 }}>
+        <Boton title="Imágenes" activo={pantalla === 'imagenes'} onPress={() => setPantalla('imagenes')} />
+        <Boton title="Procesar" activo={pantalla === 'procesar'} onPress={() => setPantalla('procesar')} />
+        <Boton title="Audio" activo={pantalla === 'audio'} onPress={() => setPantalla('audio')} />
+        <Boton title="Vídeo" activo={pantalla === 'video'} onPress={() => setPantalla('video')} />
+        <Boton title="Animar" activo={pantalla === 'animar'} onPress={() => setPantalla('animar')} />
+      </ScrollView>
 
-      {/* Si la pantalla es 'imagenes', mostramos PantallaImagenes
-          y le pasamos la imagen y la función para cambiarla (props) */}
       {pantalla === 'imagenes' && <PantallaImagenes imagen={imagen} setImagen={setImagen} />}
         {/* Procesar recibe la misma imagen que se eligió en F1 */}
       {pantalla === 'procesar' && <PantallaProcesar imagen={imagen} />}
