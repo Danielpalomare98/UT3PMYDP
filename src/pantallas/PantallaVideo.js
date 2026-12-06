@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEvent } from 'expo';
+import { tema, borde, sombra } from '../tema';
 
 // Las 4 fuentes: local, remota (MP4), streaming HLS y una rota para probar errores
 const FUENTES = {
@@ -49,11 +50,11 @@ export default function PantallaVideo() {
 
       {/* Controles propios: -10 s, play/pausa, +10 s */}
       <View style={estilos.fila}>
-        <Pressable style={estilos.control} onPress={() => reproductor.seekBy(-10)}><Text>⏪</Text></Pressable>
+        <Pressable style={estilos.control} onPress={() => reproductor.seekBy(-10)}><Text>&lt;&lt;</Text></Pressable>
         <Pressable style={estilos.control} onPress={() => (isPlaying ? reproductor.pause() : reproductor.play())}>
           <Text>{isPlaying ? '⏸' : '▶'}</Text>
         </Pressable>
-        <Pressable style={estilos.control} onPress={() => reproductor.seekBy(10)}><Text>⏩</Text></Pressable>
+        <Pressable style={estilos.control} onPress={() => reproductor.seekBy(10)}><Text>&gt;&gt;</Text></Pressable>
       </View>
 
       <Text style={estilos.estado}>Estado: {status}</Text>
@@ -71,11 +72,11 @@ export default function PantallaVideo() {
 
 const estilos = StyleSheet.create({
   pantalla: { padding: 20, gap: 14, alignItems: 'center' },
-  video: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000', borderRadius: 12 },
+  video: { ...borde, ...sombra, width: '100%', aspectRatio: 16 / 9, backgroundColor: tema.tinta, borderRadius: 6 },
   fila: { flexDirection: 'row', gap: 10 },
-  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, backgroundColor: '#eef' },
-  chipActivo: { backgroundColor: '#4f46e5' },
-  control: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#eef', justifyContent: 'center', alignItems: 'center' },
-  estado: { color: '#444' },
-  cajaError: { backgroundColor: '#fee2e2', padding: 12, borderRadius: 10, gap: 6, width: '100%' },
+  chip: { ...borde, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 6, backgroundColor: tema.tarjeta },
+  chipActivo: { backgroundColor: tema.acento },
+  control: { ...borde, ...sombra, width: 56, height: 56, borderRadius: 28, backgroundColor: tema.tarjeta, justifyContent: 'center', alignItems: 'center' },
+  estado: { fontSize: 12, fontWeight: '800', color: tema.tinta, textTransform: 'uppercase', letterSpacing: 1 },
+  cajaError: { ...borde, backgroundColor: '#FFE1D6', padding: 12, borderRadius: 6, gap: 6, width: '100%' },
 });

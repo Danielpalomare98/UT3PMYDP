@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View, Text, Image, Button } from 'react-native';
+import { View, Text, Image } from 'react-native';
+import Boton from '../Boton';
 import * as ImagePicker from 'expo-image-picker';
 
 export default function PantallaImagenes({ imagen, setImagen }) {
@@ -54,15 +55,15 @@ export default function PantallaImagenes({ imagen, setImagen }) {
 
   return (
     <View style={{ padding: 20, gap: 10 }}>
-      <Button title="Elegir de la galería" onPress={abrirGaleria} />
-      <Button title="Hacer foto" onPress={abrirCamara} />
+      <Boton title="Elegir de la galería" onPress={abrirGaleria} />
+      <Boton title="Hacer foto" onPress={abrirCamara} />
 
       {/* Solo se muestra si hay un error */}
       {error && (
         <View>
           <Text style={{ color: 'red' }}>{error}</Text>
           {/* Vuelve a ejecutar la función que falló */}
-          <Button title="Reintentar" onPress={reintentar} />
+          <Boton title="Reintentar" onPress={reintentar} />
         </View>
       )}
 

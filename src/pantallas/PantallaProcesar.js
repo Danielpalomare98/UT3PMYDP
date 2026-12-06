@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View, Text, Button } from 'react-native';
+import { View, Text } from 'react-native';
+import Boton from '../Boton';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { File } from 'expo-file-system';
 
@@ -37,10 +38,10 @@ export default function PantallaProcesar({ imagen }) {
     <View style={{ padding: 20, gap: 10 }}>
       <Text>Original: {imagen.width} × {imagen.height} px</Text>
 
-      <Button title="JPEG" onPress={() => procesar(SaveFormat.JPEG, false)} />
-      <Button title="PNG" onPress={() => procesar(SaveFormat.PNG, false)} />
-      <Button title="WebP" onPress={() => procesar(SaveFormat.WEBP, false)} />
-      <Button title="Recortar (WebP)" onPress={() => procesar(SaveFormat.WEBP, true)} />
+      <Boton title="JPEG" onPress={() => procesar(SaveFormat.JPEG, false)} />
+      <Boton title="PNG" onPress={() => procesar(SaveFormat.PNG, false)} />
+      <Boton title="WebP" onPress={() => procesar(SaveFormat.WEBP, false)} />
+      <Boton title="Recortar (WebP)" onPress={() => procesar(SaveFormat.WEBP, true)} />
 
       {error && <Text style={{ color: 'red' }}>{error}</Text>}
 

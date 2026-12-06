@@ -12,10 +12,12 @@ Estudio Multimedia es una app hecha con React Native y Expo que junta en un mism
 - **Ver vídeos** locales, remotos y en streaming **HLS** con controles hechos a mano.
 - Jugar con dos **animaciones**: una de entrada y otra en bucle que se puede parar.
 
+Todo con un estilo visual propio tipo cartel: fondo crema, bordes negros, sombras duras y naranja de acento.
+
 ## Requisitos
 
 - Node.js y npm.
-- El móvil con **Expo Go** instalado, o Android Studio con un emulador Android.
+- Un móvil (iPhone o Android) con **Expo Go** instalado, o Android Studio con un emulador Android.
 - Opcional: VS Code o IntelliJ para editar el código.
 
 ## Instalación
@@ -30,29 +32,34 @@ npm install
 
 ## Ejecución
 
+### En el móvil
+
 ```bash
 npx expo start
 ```
 
-Se abre un código QR en la consola. En iPhone/Android (fisico) se escanea con la **Cámara** y se abre solo en Expo Go. El móvil y el ordenador tienen que estar en la misma WiFi; si no conecta (por ejemplo en la red del instituto), se arranca en modo túnel:
-
+Se abre un código QR en la consola. En iPhone se escanea con la **Cámara** y en Android desde la propia app de Expo Go; en los dos casos se abre solo en Expo Go. El móvil y el ordenador tienen que estar en la misma WiFi; si no conecta (por ejemplo en la red del instituto), se arranca en modo túnel:
 
 ```bash
 npx expo start --tunnel
 ```
 
-Con el emulador de Android Studio abierto, basta con pulsar `a` en la consola.
+### En el emulador
 
-Si aparecen errores raros de caché (después de instalar una librería o mover archivos), se arranca limpiando la caché:
+Primero se lanza el móvil virtual desde el *Device Manager* de Android Studio (en mi caso un **Pixel 10a**) y, con el emulador ya encendido:
+
+```bash
+npx expo start --android
+```
+
+También vale arrancar con `npx expo start` y pulsar `a` en la consola.
+
+### Si algo va raro
+
+Si aparecen errores raros de caché (después de instalar una librería, crear archivos nuevos o mover cosas), se arranca limpiando la caché:
 
 ```bash
 npx expo start -c
-```
-
-Para abrir la aplicacion en el emulador, se rociemda lanzar la VM del movil desde el android estudio (PIXEL 10a en mi caso) con el siguiente comando
-
-```bash
-npx expo start --start
 ```
 
 ## Versiones
@@ -73,8 +80,10 @@ npx expo start --start
 
 ```
 trabajo3/
-├── App.js                          Menú de arriba y cambio entre pantallas
+├── App.js                          Título, pestañas y cambio entre pantallas
 ├── src/
+│   ├── tema.js                     Paleta de colores, borde y sombra de toda la app
+│   ├── Boton.js                    Botón propio reutilizable
 │   └── pantallas/
 │       ├── PantallaImagenes.js     F1 · Galería, cámara, permisos y ficha
 │       ├── PantallaProcesar.js     F2 · Redimensionar, recortar y convertir
@@ -83,6 +92,7 @@ trabajo3/
 │       └── PantallaAnimaciones.js  F5 · Las dos animaciones
 ├── assets/
 │   └── video.mp4                   Vídeo local de prueba
+├── capturas/                       Capturas de pantalla para este README
 ├── app.json                        Configuración de Expo (plugins)
 ├── package.json                    Dependencias y scripts
 └── README.md
@@ -90,9 +100,24 @@ trabajo3/
 
 ### Navegación
 
-No se usa ninguna librería de navegación. `App.js` guarda en un `useState` qué pantalla está activa y la cambia con los cinco botones de arriba (**Imágenes · Procesar · Audio · Vídeo · Animar**).
+No se usa ninguna librería de navegación. `App.js` guarda en un `useState` qué pantalla está activa y la cambia con las cinco pestañas de arriba (**Imágenes · Procesar · Audio · Vídeo · Animar**). Las pestañas van dentro de un `ScrollView` horizontal, así que si no caben en pantallas pequeñas se pueden deslizar. La pestaña activa sale en naranja y las demás en blanco, gracias a la prop `activo` del botón.
 
 La imagen elegida en F1 también se guarda en `App.js` y se pasa por props a las dos primeras pantallas, porque Procesar (F2) trabaja sobre esa misma imagen.
+
+## Estilo visual
+
+La app tiene un estilo propio tipo cartel (neobrutalista), para no quedarse con el aspecto por defecto:
+
+| Elemento | Valor |
+|----------|-------|
+| Fondo | Crema `#F6F1E7` |
+| Texto y bordes | Casi negro `#1C1917` |
+| Acento | Naranja `#E4572E` |
+| Tarjetas | Blanco `#FFFFFF` |
+
+- **`src/tema.js`** guarda la paleta y dos estilos reutilizables: `borde` (borde negro de 2 px) y `sombra` (una sombra desplazada y sin difuminar, con `shadowRadius: 0`). Si se cambia el color de `acento`, cambia en toda la app.
+- **`src/Boton.js`** es un botón propio hecho con `Pressable`. Hace falta porque en iOS el `Button` de React Native es solo texto azul, sin fondo ni borde. Usa `style={({ pressed }) => ...}`: mientras está pulsado, el botón se desplaza hasta donde estaba la sombra y parece que **se hunde**.
+- Los estilos se reutilizan con el operador spread (`...borde, ...sombra`) dentro de cada `StyleSheet`.
 
 ## Entorno de desarrollo
 
@@ -102,7 +127,10 @@ La imagen elegida en F1 también se guarda en `App.js` y se pasa por props a las
 | **Ventaja** | Escaneas el QR y listo | Puedes poner tus textos de permiso en `app.json` y usar audio en segundo plano |
 | **Pega** | No se pueden personalizar los permisos ni usar segundo plano | En iOS hace falta un Mac o una cuenta de Apple Developer |
 
-Todo el proyecto se ha probado con **Expo Go**, porque todas las librerías que usa (`expo-image-picker`, `expo-image-manipulator`, `expo-audio` y `expo-video`) vienen incluidas. Las pruebas de cámara y micrófono se han hecho en el **iPhone** y no en el emulador: el emulador solo los simula y el simulador de iOS directamente no tiene cámara.
+Todo el proyecto se ha probado con **Expo Go**, porque todas las librerías que usa (`expo-image-picker`, `expo-image-manipulator`, `expo-audio` y `expo-video`) vienen incluidas. Se ha usado en dos sitios:
+
+- **iPhone (dispositivo físico)**: para la cámara y el micrófono, que en el emulador solo están simulados.
+- **Emulador Android (Pixel 10a)**: para probar cómodamente desde el ordenador y ver la app en Android.
 
 ## F1 · Imágenes
 
@@ -140,7 +168,7 @@ Misma foto, redimensionada a 800 px:
 - Al abrir la pantalla se pide el micrófono con `requestRecordingPermissionsAsync` y se activa el modo grabación con `setAudioModeAsync`.
 - La grabadora es `useAudioRecorder(RecordingPresets.HIGH_QUALITY)`, que graba en AAC dentro de un `.m4a`.
 - Un solo **botón redondo** sirve para grabar y parar: `prepareToRecordAsync()` + `record()` para empezar, `stop()` para acabar. Al parar, `grabadora.uri` tiene el archivo y se mete en la lista.
-- El estado sale en tiempo real gracias a `useAudioRecorderState` («Grabando X s», con el botón en rojo) y a `useAudioPlayerStatus` («▶ X s» mientras suena).
+- El estado sale en tiempo real gracias a `useAudioRecorderState` («Grabando X s», con el botón cambiando de color) y a `useAudioPlayerStatus` («▶ X s» mientras suena).
 - Al tocar una nota de la lista, se cambia el audio con `replace()` y se reproduce con `play()`.
 - **Sin permiso**: el botón se queda desactivado y sale el aviso «Sin permiso de micrófono no se puede grabar».
 
@@ -148,10 +176,10 @@ Misma foto, redimensionada a 800 px:
 
 El reproductor se crea con `useVideoPlayer` y se pinta con `VideoView` con `nativeControls={false}`, así que **los controles son propios**:
 
-- **⏪ / ⏩**: retroceder o avanzar 10 segundos con `seekBy(±10)`.
+- **<< / >>**: retroceder o avanzar 10 segundos con `seekBy(±10)`.
 - **▶ / ⏸**: play o pausa según el estado.
 
-Hay cuatro fuentes y se cambia entre ellas con `replaceAsync()`:
+Hay cuatro fuentes y se cambia entre ellas con `replaceAsync()`. La que está sonando se marca en naranja:
 
 | Fuente | Qué es |
 |--------|--------|
@@ -160,14 +188,14 @@ Hay cuatro fuentes y se cambia entre ellas con `replaceAsync()`:
 | **HLS** | Un `.m3u8`, streaming adaptativo por trozos |
 | **Roto** | Una URL que no existe, para probar los errores |
 
-Los eventos se escuchan con `useEvent`: `playingChange` dice si está sonando y `statusChange` da el estado (`loading`, `readyToPlay` o `error`), que se muestra debajo del vídeo. Si algo falla, sale una caja roja con el motivo y un botón **Reintentar**. El error se recoge por dos lados, por el evento `statusChange` y por el `try/catch` de `replaceAsync`, porque en iOS no siempre llega por el evento.
+Los eventos se escuchan con `useEvent`: `playingChange` dice si está sonando y `statusChange` da el estado (`loading`, `readyToPlay` o `error`), que se muestra debajo del vídeo. Si algo falla, sale una caja con el motivo y un botón **Reintentar**. El error se recoge por dos lados, por el evento `statusChange` y por el `try/catch` de `replaceAsync`, porque en iOS no siempre llega por el evento.
 
 ## F5 · Animaciones
 
 | Animación | Cómo funciona | Inicio | Final |
 |-----------|---------------|--------|-------|
-| **Entrada** | Un `Animated.Value` va de 0 a 1 en 800 ms con `timing`. Ese mismo valor controla la opacidad y, con `interpolate`, mueve el cuadrado de -50 a 0 px | Botón «Animar entrada» | El callback de `start()` escribe «Entrada terminada» en la consola |
-| **Guitarras 🎸** | `Animated.loop` + `Animated.sequence`: la escala sube a 1.3 y vuelve a 1, sin parar | Botón «DALE 🤘» | Botón «Parar» (`stop()`) |
+| **Entrada** | Un `Animated.Value` va de 0 a 1 en 800 ms con `timing`. Ese mismo valor controla la opacidad y, con `interpolate`, mueve el cuadrado naranja de -50 a 0 px | Botón «Animar entrada» | El callback de `start()` escribe «Entrada terminada» en la consola |
+| **Guitarras 🔥🎸🔥** | `Animated.loop` + `Animated.sequence`: la escala sube a 1.3 y vuelve a 1, sin parar | Botón «DALE 🤘» | Botón «Parar» (`stop()`) |
 
 **Limpieza:** el `return` del `useEffect` para el bucle al salir de la pantalla, así la animación no se queda funcionando por detrás.
 
@@ -183,36 +211,40 @@ Los permisos se piden **cuando hacen falta** (al pulsar Galería o Cámara, o al
 
 ## Pruebas
 
-Probado en **iPhone con Expo Go** (dispositivo físico).
+Probado con Expo Go en **iPhone** (dispositivo físico) y en el **emulador Android Pixel 10a**.
 
-| # | Prueba | Pasos | Resultado esperado | Resultado obtenido | Observaciones |
-|---|--------|-------|--------------------|--------------------|---------------|
-| 1 | Galería | Imágenes → Elegir de la galería → elegir foto | Sale la imagen con su ficha | | |
-| 2 | Cancelar | Abrir la galería y cancelar | «Ninguna imagen seleccionada», la app no peta | | |
-| 3 | Cámara | Imágenes → Hacer foto | Sale la foto con su ficha | | |
-| 4 | Permiso cámara denegado | Hacer foto → No permitir | Mensaje en rojo y botón Reintentar | | |
-| 5 | Formatos | Procesar → JPEG, PNG y WebP | Tres resultados con resolución y KB | | |
-| 6 | Recorte | Procesar → Recortar (WebP) | Imagen de 400 × 400 px | | |
-| 7 | Error de procesado | Cambiar el recorte a `width: 2000` | Mensaje «Error al procesar» | | |
-| 8 | Nota de voz | Audio → grabar → parar → tocar la nota | Se oye la grabación y sale el tiempo | | |
-| 9 | Permiso micrófono denegado | Entrar en Audio → No permitir | Botón desactivado y aviso | | |
-| 10 | Vídeo local | Vídeo → Local | Se reproduce `video.mp4` | | |
-| 11 | Vídeo remoto | Vídeo → Remoto | Se reproduce el MP4 de internet | | |
-| 12 | HLS | Vídeo → HLS | Se reproduce el streaming | | |
-| 13 | Vídeo roto | Vídeo → Roto | Caja roja con el error y Reintentar | | |
-| 14 | Controles | Probar ⏪ ▶/⏸ ⏩ | Retrocede, pausa y avanza | | |
-| 15 | Animación de entrada | Animar → Animar entrada | El cuadrado aparece bajando | | |
-| 16 | Bucle | DALE 🤘 → Parar | Las guitarras laten y se paran | | |
-| 17 | Limpieza | Dejar el bucle activo y cambiar de pantalla | Sin avisos ni errores en la consola | | |
+| # | Prueba | Pasos | Resultado esperado | Emulador | iPhone | Observaciones |
+|---|--------|-------|--------------------|----------|--------|---------------|
+| 1 | Galería | Imágenes → Elegir de la galería → elegir foto | Sale la imagen con su ficha | | | |
+| 2 | Cancelar | Abrir la galería y cancelar | «Ninguna imagen seleccionada», la app no peta | | | |
+| 3 | Cámara | Imágenes → Hacer foto | Sale la foto con su ficha | | | En el emulador la cámara es simulada |
+| 4 | Permiso cámara denegado | Hacer foto → No permitir | Mensaje en rojo y botón Reintentar | | | |
+| 5 | Formatos | Procesar → JPEG, PNG y WebP | Tres resultados con resolución y KB | | | |
+| 6 | Recorte | Procesar → Recortar (WebP) | Imagen de 400 × 400 px | | | |
+| 7 | Error de procesado | Cambiar el recorte a `width: 2000` | Mensaje «Error al procesar» | | | |
+| 8 | Nota de voz | Audio → grabar → parar → tocar la nota | Se oye la grabación y sale el tiempo | | | |
+| 9 | Permiso micrófono denegado | Entrar en Audio → No permitir | Botón desactivado y aviso | | | |
+| 10 | Vídeo local | Vídeo → Local | Se reproduce `video.mp4` | | | |
+| 11 | Vídeo remoto | Vídeo → Remoto | Se reproduce el MP4 de internet | | | |
+| 12 | HLS | Vídeo → HLS | Se reproduce el streaming | | | |
+| 13 | Vídeo roto | Vídeo → Roto | Caja de error y Reintentar | | | |
+| 14 | Controles | Probar << ▶/⏸ >> | Retrocede, pausa y avanza | | | |
+| 15 | Animación de entrada | Animar → Animar entrada | El cuadrado aparece bajando | | | |
+| 16 | Bucle | DALE 🤘 → Parar | Las guitarras laten y se paran | | | |
+| 17 | Limpieza | Dejar el bucle activo y cambiar de pantalla | Sin avisos ni errores en la consola | | | |
+| 18 | Botón propio | Mantener pulsado cualquier botón | El botón se hunde sobre su sombra | | | |
 
 ### Problemas detectados y corregidos
 
 | Problema | Causa | Solución |
 |----------|-------|----------|
 | *Element type is invalid… got: object* al abrir Audio | El componente no llegaba bien a `App.js` (archivo sin guardar o import que no coincidía) | Guardar `PantallaAudio.js` con `export default` y el mismo nombre exacto en el import |
-| *Unable to resolve module ../../assets/video.mp4* | El vídeo local no estaba en la carpeta `assets` | Descargar un MP4 corto y meterlo en `assets/` como `video.mp4` |
+| *Unable to resolve module ../../assets/video.mp4* | El vídeo local no estaba en la carpeta `assets` | Meter el vídeo en `assets/` con el nombre exacto `video.mp4` |
 | El vídeo **Remoto** no cargaba | El enlace de prueba de Google ya no era público | Cambiarlo por otro MP4 de prueba (`mov_bbb.mp4` de w3schools) |
 | Con el vídeo **Roto** no salía el error en pantalla en iOS | `replaceAsync` lanzaba el error y no siempre llegaba por `statusChange` | Meter `replaceAsync` en un `try/catch` y guardar el error en `errorCarga` |
+| En el iPhone los botones salían como texto azul, sin fondo | En iOS el `Button` de React Native es solo texto | Crear un botón propio (`Boton.js`) con `Pressable` y usarlo en todas las pantallas |
+| *Cannot read property 'acento' of undefined* | `tema.js` y `Boton.js` se crearon vacíos (sin guardar), así que `tema` no existía | Guardar el contenido de los dos archivos |
+| *Property 'Boton' doesn't exist* | Se usaba `<Boton>` en `App.js` sin importarlo | Añadir `import Boton from './src/Boton';` |
 | `npx expo start --c` no limpiaba la caché | La opción corta va con un solo guion | Usar `npx expo start -c` (o `--clear`) |
 
 ## Capturas
@@ -231,23 +263,25 @@ Probado en **iPhone con Expo Go** (dispositivo físico).
 
 ## Limitaciones
 
-- Solo probado en **iPhone con Expo Go**. No se ha probado en Android ni en una *development build*.
+- Solo probado con **Expo Go** (iPhone y emulador Android). No se ha generado **APK** ni *development build*.
 - Al usar Expo Go, los textos de los permisos son los de Expo Go y no los de la app.
+- En el emulador, la **cámara** y el **micrófono** son simulados, así que esas pruebas valen más en el iPhone.
 - Las **notas de voz** solo existen mientras la app está abierta: no se guardan en AsyncStorage, así que al cerrarla se pierden.
 - Las imágenes elegidas se quedan en la **caché**, que el sistema puede vaciar.
 - El **recorte** siempre sale desde la esquina de arriba a la izquierda y con un tamaño fijo; no se puede elegir la zona.
 - Las notas de voz no se pueden **borrar** ni cambiar de velocidad.
 - Los vídeos **Remoto** y **HLS** necesitan internet, y dependen de que esos enlaces de prueba sigan funcionando.
+- La **sombra dura** del estilo se ve perfecta en iPhone; en Android la sombra depende de `elevation` y sale más suave.
 
 ## Fuentes y licencias
 
 | Recurso | Fuente | Licencia |
 |---------|--------|----------|
-| `assets/video.mp4` | Video grabado en clase | Propiedad privada |
+| `assets/video.mp4` | Vídeo propio, grabado en clase | Propio (autor del proyecto) |
 | Vídeo remoto | `mov_bbb.mp4` de w3schools.com · *Big Buck Bunny*, Blender Foundation | CC BY 3.0 |
 | Stream HLS | test-streams.mux.dev (stream de prueba de Mux) · *Big Buck Bunny* | CC BY 3.0 |
 | Iconos de la app | Plantilla de Expo | MIT |
 
 ## Uso de IA
 
-Se ha usado IA generativa como apoyo para resolver dudas, entender las librerías y corregir errores.
+Se ha usado IA generativa como apoyo para resolver dudas, entender las librerías, corregir errores y proponer el estilo visual.

@@ -25,7 +25,7 @@ export default function App() {
     <View style={{ flex: 1, paddingTop: 60, backgroundColor: tema.fondo }}>
       {/* Título tipo cartel, con el punto en naranja */}
       <Text style={{ fontSize: 36, fontWeight: '900', color: tema.tinta, paddingHorizontal: 16, letterSpacing: -1, lineHeight: 36 }}>
-        ESTUDIO{'\n'}MULTIMEDIA<Text style={{ color: tema.acento }}>.</Text>
+        ESTUDIO{'\n'}MULTIMEDIA<Text style={{ color: tema.acento }}></Text>
       </Text>
 
       {/* Pestañas en horizontal: si no caben, se deslizan */}

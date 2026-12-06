@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { tema, borde, sombra } from '../tema';
-import { View, Text, Button, Animated } from 'react-native';
+import { View, Text, Animated } from 'react-native';
+import Boton from '../Boton';
 
 export default function PantallaAnimaciones() {
   const aparecer = useRef(new Animated.Value(0)).current; // animación 1: 0 → 1
@@ -35,13 +36,13 @@ export default function PantallaAnimaciones() {
 
   return (
     <View style={{ padding: 20, alignItems: 'center', gap: 20 }}>
-      <Animated.View style={{ width: 80, height: 80, backgroundColor: tema.acento, borderRadius: 12,
+      <Animated.View style={{ ...borde, ...sombra, width: 80, height: 80, backgroundColor: tema.acento, borderRadius: 6,
         opacity: aparecer, transform: [{ translateY: mover }] }} />
-      <Button title="Animar entrada" onPress={animarEntrada} />
+      <Boton title="Animar entrada" onPress={animarEntrada} />
 
       <Animated.Text style={{ fontSize: 60, transform: [{ scale: latido }] }}>🔥🎸🔥</Animated.Text>
-      <Button title="DALE 🤘" onPress={empezarLatido} />
-      <Button title="Parar" onPress={pararLatido} />
+      <Boton title="DALE 🤘" onPress={empezarLatido} />
+      <Boton title="Parar" onPress={pararLatido} />
     </View>
   );
 }
