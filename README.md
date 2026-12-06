@@ -153,13 +153,14 @@ Después se lee el peso real con `new File(uri).size` de `expo-file-system`, y c
 
 ### Comparativa de formatos
 
-Misma foto, redimensionada a 800 px:
+Una foto, redimensionada a 1247 px x 1370 px formato jpeg de peso 84 KB:
 
 | Formato | Resolución | Peso |
 |---------|------------|------|
-| JPEG (0.7) | ___ × ___ px | ___ KB |
-| PNG | ___ × ___ px | ___ KB |
-| WebP (0.7) | ___ × ___ px | ___ KB |
+| JPEG (0.7) | 800 × 879 px | 60 KB |
+| PNG | 800 × 879 px | 291 KB |
+| WebP (0.7) | 800 × 879 px | 15 KB |
+| WebP Rcort | 400 × 400 px | 3 KB |
 
 **Conclusión:** para fotos, **WebP** es el que menos pesa con una calidad parecida. **JPEG** es el más compatible. **PNG** es el que más ocupa porque no tiene pérdida, así que solo compensa si hace falta transparencia o calidad perfecta.
 
